@@ -1,0 +1,12 @@
+- name: Add authorized SSH key
+  authorized_key:
+    user: "{{ ansible_user }}"
+    state: present
+    key: "ssh-rsa AAAA......"
+
+- name: Disable password authentication
+  lineinfile:
+    path: /etc/ssh/sshd_config
+    regexp: '^#?PasswordAuthentication'
+    line: 'PasswordAuthentication no'
+  notify: restart ssh

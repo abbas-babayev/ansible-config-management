@@ -1,0 +1,9 @@
+---
+- name: Full Server Hardening and Setup
+  hosts: web_servers
+  become: yes
+  roles:
+    - { role: base, tags: ["base"] }
+    - { role: ssh, tags: ["ssh"] }
+    - { role: nginx, tags: ["nginx"] }
+    - { role: app, tags: ["app"] }

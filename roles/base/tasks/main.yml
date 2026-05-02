@@ -1,0 +1,56 @@
+- name: Update apt cache and upgrade OS
+  apt:
+    upgrade: dist
+    update_cache: yes
+
+- name: Install Essential Utilities
+  apt:
+    name:
+      - curl
+      - wget
+      - git
+      - htop
+      - net-tools
+      - ufw
+      - fail2ban
+      - vim
+    state: present
+
+- name: Install Docker and Docker Compose
+  apt:
+    name:
+      - docker.io
+      - docker-compose
+    state: present
+
+- name: Ensure Docker is started
+  service:
+    name: docker
+    state: started
+    enabled: yes
+
+- name: Setup UFW Firewall
+  ufw:
+    rule: allow
+    port: "{{ item }}"
+    proto: tcp
+  loop:
+    - '22'   # SSH
+    - '80'   # HTTP
+    - '443'  # HTTPS
+
+- name: Enable UFW
+  ufw:
+    state: enabled
+
+- name: Configure Fail2Ban (SSH protection)
+  copy:
+    dest: /etc/fail2ban/jail.local
+    content: |
+      [sshd]
+      enabled = true
+      port = ssh
+      filter = sshd
+      logpath = /var/log/auth.log
+      maxretry = 3
+      bantime = 1h

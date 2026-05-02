@@ -1,0 +1,10 @@
+- name: Clean Nginx default html folder
+  file:
+    path: /var/www/html/*
+    state: absent
+
+- name: Clone static website from GitHub
+  git:
+    repo: 'https://github.com/abbas-babayev/basic-docker-hello.git'
+    dest: /var/www/html
+    version: main
