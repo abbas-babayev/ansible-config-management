@@ -22,3 +22,6 @@ This project automates the configuration of a Linux server using Ansible roles.
    ```bash
    ansible-playbook -i inventory.ini setup.yml --tags "nginx"
    ```
+
+
+Project url: https://roadmap.sh/projects/configuration-management
